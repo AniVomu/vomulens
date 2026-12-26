@@ -23,3 +23,7 @@ VomuLens uses the computer’s GPU to double the width and height of video frame
 - [Compatibility and limitations](https://anivomu.github.io/vomulens/en/#faq)
 - [About VomuLens](https://anivomu.github.io/vomulens/en/about.html)
 - [Privacy and contact](https://anivomu.github.io/vomulens/en/privacy.html)
+
+## Chrome Web Store
+
+- [VomuLens](https://chromewebstore.google.com/detail/gmgkkgnfopkeeefmbjkcknfpfbomgndn)
