@@ -1,0 +1,25 @@
+# VomuLens
+
+> VomuLens от AniVomu — расширение для апскейла аниме в браузере во время просмотра. VomuLens by AniVomu is a browser extension for real-time anime upscaling.
+
+VomuLens обрабатывает кадры на видеокарте компьютера и увеличивает их вдвое по ширине и высоте. Например, видео 720p можно смотреть в 1440p. Кадры остаются на устройстве. Для работы нужен совместимый плеер и браузер с поддержкой расширений из Chrome Web Store. Если сайт закрывает доступ к кадрам, видео остаётся в исходном качестве.
+
+VomuLens uses the computer’s GPU to double the width and height of video frames during playback, for example from 720p to 1440p. Frames stay on the device. It requires a compatible player and a desktop browser that supports Chrome Web Store extensions. Videos that block frame access play at their original quality.
+
+## Русский
+
+- [Сравнение кадров](https://anivomu.github.io/vomulens/#compare)
+- [Режимы обработки](https://anivomu.github.io/vomulens/#modes)
+- [Как включить VomuLens](https://anivomu.github.io/vomulens/#setup)
+- [Совместимость и ограничения](https://anivomu.github.io/vomulens/#faq)
+- [О проекте](https://anivomu.github.io/vomulens/about.html)
+- [Конфиденциальность и связь с разработчиком](https://anivomu.github.io/vomulens/privacy.html)
+
+## English
+
+- [Compare original and upscaled frames](https://anivomu.github.io/vomulens/en/#compare)
+- [Processing modes](https://anivomu.github.io/vomulens/en/#modes)
+- [How to enable VomuLens](https://anivomu.github.io/vomulens/en/#setup)
+- [Compatibility and limitations](https://anivomu.github.io/vomulens/en/#faq)
+- [About VomuLens](https://anivomu.github.io/vomulens/en/about.html)
+- [Privacy and contact](https://anivomu.github.io/vomulens/en/privacy.html)

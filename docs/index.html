@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="referrer" content="no-referrer">
+ <meta name="theme-color" content="#050505">
+ <meta name="description" content="VomuLens от AniVomu — расширение для апскейла аниме в браузере. Сравните кадры до и после обработки, выберите режим и узнайте, как включить улучшение видео.">
+ <meta property="og:title" content="VomuLens — аниме в деталях">
+ <meta property="og:description" content="VomuLens от AniVomu — расширение для апскейла аниме в браузере. Сравните кадры до и после обработки, выберите режим и узнайте, как включить улучшение видео.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://anivomu.github.io/vomulens/media/share.png">
+ <link rel="icon" href="lens.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="canonical" href="https://anivomu.github.io/vomulens/">
+ <meta property="og:url" content="https://anivomu.github.io/vomulens/">
+ <link rel="alternate" hreflang="ru" href="https://anivomu.github.io/vomulens/">
+ <link rel="alternate" hreflang="en" href="https://anivomu.github.io/vomulens/en/">
+ <link rel="alternate" hreflang="x-default" href="https://anivomu.github.io/vomulens/">
+ <link rel="describedby" type="text/plain" href="llms.txt">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://anivomu.github.io/vomulens/","name":"VomuLens — аниме в деталях","inLanguage":"ru","description":"VomuLens от AniVomu — расширение для апскейла аниме в браузере. Сравните кадры до и после обработки, выберите режим и узнайте, как включить улучшение видео.","publisher":{"@type":"Organization","name":"AniVomu"},"mainEntity":{"@type":"SoftwareApplication","name":"VomuLens","applicationCategory":"MultimediaApplication","applicationSubCategory":"Расширение для апскейла аниме","description":"VomuLens от AniVomu — расширение для апскейла аниме в браузере. Сравните кадры до и после обработки, выберите режим и узнайте, как включить улучшение видео.","inLanguage":["ru","en"],"featureList":["Авто — Делает контуры чётче при умеренной нагрузке. Подходит для повседневного просмотра.","Эко — Сглаживает неровности на контурах и меньше всего нагружает компьютер.","Детали — Тонкие линии и мелкие детали видны лучше. Нагрузка выше, чем в режиме «Авто»."]}}</script>
+ <title>VomuLens — аниме в деталях</title>
+ <script defer src="app.js"></script>
+</head>
+<body>
+ <a href="#main" class="skip">К содержанию</a>
+ <header><div class="wrap top">
+  <a class="brand" href="index.html" aria-label="VomuLens, на главную"><img src="lens.svg" alt="" width="37" height="37">VomuLens</a>
+  <button id="menuButton" type="button" aria-label="Навигация" aria-expanded="false" aria-controls="sections"><svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <nav id="sections" aria-label="Навигация">
+   <a href="#compare"><svg class="icon i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M8 5H5q-2 0-2 2v10q0 2 2 2h3m8-14h3q2 0 2 2v10q0 2-2 2h-3M12 3v18"/></svg>Сравнение</a>
+   <a href="#modes"><svg class="icon i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Режимы</a>
+   <a href="#setup"><svg class="icon i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>Установка</a>
+   <a href="#faq"><svg class="icon i-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 2c-1.1.9-1.6 1.1-1.6 2.3M12 16.5h.01"/></svg>Вопросы</a>
+  </nav>
+  <div class="tools">
+   <a class="locale" href="en/index.html" lang="en" aria-label="EN · English" title="English"><svg class="icon i-language" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg>EN</a>
+   <span class="separator" aria-hidden="true"></span>
+   <a class="ani" href="about.html" rel="noopener noreferrer">AniVomu <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+  </div>
+ </div></header>
+ <main id="main"><section class="hero" id="compare" aria-labelledby="title">
+ <div class="wrap hero-text"><div class="lead">
+  <h1 id="title">Аниме<br><span>в деталях</span></h1>
+  <p>VomuLens делает линии чётче и удваивает разрешение видео прямо в плеере.</p>
+  <div class="actions"><a class="button" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer" title="Chrome Web Store"><svg class="icon i-chrome" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 7.5h9.5M8.1 14.25 3.4 6.1M15.9 14.25 11.2 22.4"/></svg>Добавить в Chrome</a>
+   <button type="button" class="link watch" id="watch" aria-haspopup="dialog" aria-controls="trailer">
+    <span class="play"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6.5 4.4a1 1 0 0 1 1.5-.86l12.4 7.6a1 1 0 0 1 0 1.72L8 20.46a1 1 0 0 1-1.5-.86Z"/></svg></span>Трейлер<small>0:20</small>
+   </button>
+  </div>
+  </div>
+ </div>
+ <figure class="compare" id="viewer">
+  <div class="screen" id="stage">
+   <div class="picture" id="artwork" data-scene="ash">
+    <div class="frames">
+     <img class="image" id="source" src="media/ash-before.webp" alt="Воин в красном шарфе оборачивается на фоне закатного неба" width="2560" height="1440" fetchpriority="high">
+     <div class="enhanced"><img class="image" id="enhanced" src="media/ash-after.webp" alt="" width="2560" height="1440" fetchpriority="high"></div>
+    </div>
+    <div class="legends"><span class="tag original">Оригинал</span>
+    <span class="tag final">VomuLens</span></div>
+    <div class="divider" aria-hidden="true"><span><svg class="icon i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span></div>
+   </div>
+   <input id="reveal" aria-label="Граница сравнения. Слева оригинал, справа VomuLens" type="range" min="0" max="100" step="1" value="47">
+  </div>
+  <figcaption class="belt wrap">
+   <div class="scenes" role="group" aria-label="Выбрать сцену"><button type="button" class="scene" aria-label="После поединка" title="После поединка" aria-pressed="true" data-scene="ash" data-alt="Воин в красном шарфе оборачивается на фоне закатного неба" data-source="media/ash-before.webp" data-enhanced="media/ash-after.webp"><img src="media/ash-thumb.webp" alt="" width="72" height="42"></button><button type="button" class="scene" aria-label="Вниз к морю" title="Вниз к морю" aria-pressed="false" data-scene="relay" data-alt="Две подруги спускаются на велосипедах к морю" data-source="media/relay-before.webp" data-enhanced="media/relay-after.webp"><img src="media/relay-thumb.webp" alt="" width="72" height="42"></button><button type="button" class="scene" aria-label="Перед взлётом" title="Перед взлётом" aria-pressed="false" data-scene="orbit" data-alt="Пилот в красно-белом шлеме в кабине корабля" data-source="media/orbit-before.webp" data-enhanced="media/orbit-after.webp"><img src="media/orbit-thumb.webp" alt="" width="72" height="42"></button></div>
+   <div class="caption"><span><svg class="icon i-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Двигайте границу</span><small>720p → 1440p · Детали</small></div><p hidden class="scene-error" id="sceneError" role="alert">Не удалось открыть кадр. Попробуйте ещё раз.</p>
+   <div class="view-tools">
+    <button id="zoom" data-start="Приблизить" data-stop="Весь кадр" aria-label="Приблизить" title="Приблизить" aria-pressed="false"><svg class="icon i-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.5 15.5 5.4 5.4M7.5 10.5h6m-3-3v6"/></svg><svg class="icon i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.5 15.5 5.4 5.4M7.5 10.5h6"/></svg></button>
+    <button class="fullscreen" data-start="На весь экран" data-stop="Выйти из полного экрана" aria-label="На весь экран" title="На весь экран"><svg class="icon i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="icon i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+   </div>
+  </figcaption>
+ </figure>
+</section>
+<dialog id="trailer" aria-label="VomuLens · Трейлер">
+ <button type="button" id="closeTrailer" autofocus aria-label="Закрыть трейлер"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+ <div class="player">
+  <video playsinline preload="none" width="1920" height="1080" aria-label="Сравнение аниме до и после обработки VomuLens, с 720p до 1440p. Музыка без речи."
+   poster="media/trailer/ru.webp" data-src="media/trailer/ru.mp4"></video>
+  <div class="controls" hidden>
+ <button id="play" aria-label="Воспроизвести" title="Воспроизвести" data-start="Воспроизвести" data-stop="Пауза"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6.5 4.4a1 1 0 0 1 1.5-.86l12.4 7.6a1 1 0 0 1 0 1.72L8 20.46a1 1 0 0 1-1.5-.86Z"/></svg><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4h3v16H6zm9 0h3v16h-3z"/></svg></button>
+ <span id="clock">0:00</span>
+ <input type="range" id="seek" aria-label="Положение в видео" min="0" step=".05" max="0" value="0">
+ <span id="length">–:––</span>
+ <button id="sound" aria-label="Выключить звук" title="Выключить звук" data-start="Выключить звук" data-stop="Включить звук"><svg class="icon i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg><svg class="icon i-silent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5-5 5"/></svg></button>
+ <input type="range" id="volume" aria-label="Громкость" min="0" max="1" value="1" step=".05">
+ <button class="fullscreen" data-start="На весь экран" data-stop="Выйти из полного экрана" aria-label="На весь экран" title="На весь экран"><svg class="icon i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="icon i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg></button>
+</div>
+
+  <p id="mediaError" role="alert" hidden>Не удалось воспроизвести трейлер. Попробуйте ещё раз.</p>
+ </div>
+</dialog>
+<section class="showcase" id="modes">
+ <div class="wrap pair">
+  <div class="mode-copy">
+   <h2>Режимы обработки</h2>
+   <p>VomuLens сам снижает нагрузку для плавного просмотра.</p>
+   <div class="choices" role="group" aria-label="Режимы"><button class="mode" aria-pressed="true" aria-controls="shot-auto"><svg class="icon i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M3.6 17a9.5 9.5 0 1 1 16.8 0M12 15l5-6M4 11l1.3.2M12 5v1.5M19 13h1.5"/><circle cx="12" cy="15" r="1.75"/></svg><span><strong>Авто</strong><span>Делает контуры чётче при умеренной нагрузке. Подходит для повседневного просмотра.</span></span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="mode" aria-pressed="false" aria-controls="shot-eco"><svg class="icon i-eco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M20 3c-2 2-5.2 2.6-9 3C4.2 6.8 3 13 6.5 17.5S20 21 20 3ZM4 21c2-5 5-7 10-10"/></svg><span><strong>Эко</strong><span>Сглаживает неровности на контурах и меньше всего нагружает компьютер.</span></span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button class="mode" aria-pressed="false" aria-controls="shot-detail"><svg class="icon i-detail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="4"/></svg><span><strong>Детали</strong><span>Тонкие линии и мелкие детали видны лучше. Нагрузка выше, чем в режиме «Авто».</span></span><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+   <small class="mode-note">Во всех режимах VomuLens бережёт ресурсы компьютера. На паузе и в фоновых вкладках обработка останавливается.</small>
+  </div>
+  <figure class="interface"><img class="still" loading="lazy" src="media/orbit-after.webp" width="2560" height="1440" alt=""><img class="panel-shot" id="shot-auto" loading="lazy" src="media/ru-auto.png" alt="Панель VomuLens. Выбран режим Авто" width="368" ><img class="panel-shot" id="shot-eco" loading="lazy" src="media/ru-eco.png" alt="Панель VomuLens. Выбран режим Эко" width="368" hidden><img class="panel-shot" id="shot-detail" loading="lazy" src="media/ru-detail.png" alt="Панель VomuLens. Выбран режим Детали" width="368" hidden></figure>
+ </div>
+</section>
+<section class="wrap setup" id="setup">
+ <div class="section-intro">
+  <h2>Как включить VomuLens</h2>
+  <div class="guide browser-guide" aria-hidden="true">
+   <div class="browser-bar">
+    <svg class="icon i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="address"><svg class="icon i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5.2 5 .9 7.1-5.7-3.4-5.7 3.4.9-7.1-5.2-5 7-.9Z"/></svg></span>
+    <span class="extensions-tool"><svg class="icon i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 5.5h4.5V4a2.5 2.5 0 0 1 5 0v1.5H18a1 1 0 0 1 1 1V10h1a2.5 2.5 0 0 1 0 5h-1v5a1 1 0 0 1-1 1h-4.5v-1.5a2.5 2.5 0 0 0-5 0V21H4a1 1 0 0 1-1-1v-4.5h1.5a2.5 2.5 0 0 0 0-5H3v-4a1 1 0 0 1 1-1Z"/></svg></span><svg class="icon i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path stroke-width="3.25" d="M12 5h0m0 7h0m0 7h0"/></svg>
+   </div>
+   <div class="extension-list">
+    <strong>Расширения</strong>
+    <div class="extension-row">
+     <img src="lens.svg" width="24" height="24" alt="">VomuLens
+     <svg class="icon i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M8 3h8l-1 9 3 3v1H6v-1l3-3ZM12 16v6"/></svg><svg class="icon i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path stroke-width="3.25" d="M12 5h0m0 7h0m0 7h0"/></svg><svg class="icon i-pointer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path stroke="#111" fill="white" stroke-width="1.2" d="M3 2 21 13l-8 1.5L9 22Z"/></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div><p class="requirement">Нужен браузер на компьютере с поддержкой расширений из Chrome Web Store.</p><ol><li><h3>Установите VomuLens</h3><p>На странице VomuLens в магазине нажмите кнопку установки и подтвердите действие в браузере.</p></li><li><h3>Включите улучшение</h3><p>В меню расширений выберите VomuLens и включите улучшение. Разрешите доступ ко всем сайтам, чтобы VomuLens находил встроенные плееры.</p></li><li><h3>Сравните результат</h3><p>Включите «Сравнить с оригиналом». Слева останется исходный кадр, справа появится обработанный.</p></li></ol>
+  <div class="actions"><a class="button" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer" title="Chrome Web Store"><svg class="icon i-chrome" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 7.5h9.5M8.1 14.25 3.4 6.1M15.9 14.25 11.2 22.4"/></svg>Добавить в Chrome</a></div>
+ </div>
+</section>
+<section class="wrap faq" id="faq">
+ <div class="section-intro">
+  <h2>Вопросы о просмотре</h2>
+  <div class="guide viewing-guide" aria-hidden="true">
+   <div class="example sites">
+    <div class="mini-browser"><svg class="icon i-language" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg><img src="lens.svg" alt=""></div>
+    <div class="mini-browser"><svg class="icon i-language" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></svg><img src="lens.svg" alt=""></div>
+   </div>
+   <div class="example privacy" hidden>
+    <div class="laptop">
+     <span class="lens-chip"><img src="lens.svg" alt=""></span>
+    </div>
+   </div>
+   <div class="example original" hidden>
+    <div class="floating-video"><svg class="icon i-dock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 13V8h5m-5 0 6 6M15 16h4v-3h-4z"/></svg><svg class="icon i-pointer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path stroke="#111" fill="white" stroke-width="1.2" d="M3 2 21 13l-8 1.5L9 22Z"/></svg></div>
+   </div>
+   <div class="example eco" hidden>
+    <div class="eco-panel" style="--panel:url('media/ru-eco.png')"><svg class="icon i-pointer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path stroke="#111" fill="white" stroke-width="1.2" d="M3 2 21 13l-8 1.5L9 22Z"/></svg></div>
+   </div>
+   <div class="example lines" hidden><div class="loupe"></div></div>
+   <div class="example episodes" hidden>
+    <div class="episode">Серия 1<span></span></div><svg class="icon i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    <div class="episode">Серия 2<span></span></div>
+   </div>
+  </div>
+ </div>
+ <div><details name="faq" data-example="sites"><summary>На каких сайтах работает VomuLens?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>VomuLens работает на разных сайтах, где вы смотрите видео прямо в браузере. Запустите видео, и расширение само найдёт плеер. Если сайт защищает видео от обработки, вы увидите его в исходном качестве.</p></details><details name="faq" data-example="privacy"><summary>Что происходит с моим видео?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Кадры обрабатываются в памяти вашего устройства. VomuLens не отправляет их на сервер и не сохраняет историю просмотра. Общий доступ ко всем сайтам можно отозвать в настройках расширения.</p></details><details name="faq" data-example="original"><summary>Почему видео осталось без изменений?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Проверьте, включён ли VomuLens, и откройте видео в обычном окне плеера. В режиме «Картинка в картинке» улучшение не видно. Чтобы смотреть на весь экран, используйте кнопку в самом плеере. Если сайт запрещает обработку или разрешение видео слишком высокое, VomuLens покажет оригинал.</p></details><details name="faq" data-example="eco"><summary>Что делать, если видео тормозит?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Выберите «Эко». На паузе можно сравнить уже обработанный кадр. Пока видео скрыто, обработка приостановлена. Если WebGPU недоступен, расширение пробует более простой фильтр WebGL2. Для работы нужно графическое ускорение.</p></details><details name="faq" data-example="lines"><summary>Будет ли разница на обычных видео?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Модели подобраны для рисованной анимации. На съёмке с камеры эффект может быть слабым. Результат зависит от исходного кадра, степени сжатия и размера экрана.</p></details><details name="faq" data-example="episodes"><summary>Нужно включать для каждой серии?<svg class="icon i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>Достаточно включить VomuLens один раз. Выбранный режим сохранится для всех сайтов и после перезапуска браузера. Выключатель тоже общий. Граница сравнения действует только в текущей вкладке.</p></details></div>
+</section>
+</main>
+ <footer>
+  <div class="wrap foot">
+   <a class="brand" href="index.html" aria-label="VomuLens, на главную"><img src="lens.svg" alt="" width="30" height="30">VomuLens</a>
+   <a class="project" href="about.html">Проект AniVomu <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
+   <a class="contact" href="mailto:anivomu.team@gmail.com" title="Связь с разработчиком"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>anivomu.team@gmail.com</a>
+   <a class="privacy-link" href="privacy.html">Конфиденциальность</a>
+  </div>
+ </footer>
+</body>
+</html>
