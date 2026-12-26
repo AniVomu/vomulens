@@ -8,6 +8,8 @@ VomuLens uses the computer’s GPU to double the width and height of video frame
 
 ## Русский
 
+При доступном WebGPU VomuLens использует модели Anime4K для рисованной анимации. Режим «Эко» снижает нагрузку на видеокарту, «Авто» подходит для повседневного просмотра, а «Детали» подчёркивают тонкие линии. Если WebGPU недоступен, VomuLens пробует более простой фильтр WebGL2.
+
 - [Сравнение кадров](https://anivomu.github.io/vomulens/#compare)
 - [Режимы обработки](https://anivomu.github.io/vomulens/#modes)
 - [Как включить VomuLens](https://anivomu.github.io/vomulens/#setup)
@@ -16,6 +18,8 @@ VomuLens uses the computer’s GPU to double the width and height of video frame
 - [Конфиденциальность и связь с разработчиком](https://anivomu.github.io/vomulens/privacy.html)
 
 ## English
+
+With WebGPU, VomuLens uses Anime4K models for hand-drawn animation. Eco reduces GPU load, Auto is suited to everyday viewing, and Detail brings out fine lines. If WebGPU is unavailable, VomuLens tries a lighter WebGL2 filter.
 
 - [Compare original and upscaled frames](https://anivomu.github.io/vomulens/en/#compare)
 - [Processing modes](https://anivomu.github.io/vomulens/en/#modes)
