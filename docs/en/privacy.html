@@ -42,21 +42,26 @@
     <time datetime="2026-12-26">Updated December 26, 2026</time>
     <p class="lead-text">VomuLens enhances video on your device. The extension does not send your video, the addresses of pages you visit or your settings to the developer, advertising networks or anyone else.</p>
     <section><h2>What the extension accesses</h2>
-      <p>When video enhancement is on, VomuLens checks the address of the active tab and looks for visible videos on the page and in embedded players. It uses the video dimensions, playback status and your device’s graphics capabilities to choose which video to enhance and which mode to use. It does not save site or page addresses.</p>
+      <p>VomuLens checks the address of the website you open to see whether you have enabled video enhancement there.</p>
+<p>On websites where you have enabled enhancement, VomuLens looks for video players, including those embedded from other websites. It uses the video resolution, playback status and your device’s graphics capabilities to process the video.</p>
     </section>
 <section><h2>Video frames</h2>
       <p>When you turn on enhancement, VomuLens temporarily processes frames in your device’s memory to display the enhanced image over the original video. It does not record video files, frames or audio. It does not analyze audio, change the player’s network requests or bypass video protection.</p>
     </section>
 <section><h2>What VomuLens saves and for how long</h2>
-      <p>VomuLens saves your language, selected mode and on/off setting in your Chrome profile on this device. These settings do not sync across devices. Chrome stores the permissions you grant separately.</p>
-<p>When you compare frames, VomuLens temporarily stores the tab ID and the position of the divider. It clears this data when you go to another page, close the tab, turn off enhancement or end your session.</p>
+      <p>VomuLens saves your language preference, selected enhancement mode and the list of websites where you have enabled video enhancement. These settings are stored locally in your browser profile on this device and are not synced with external servers.</p>
+<p>For each website, VomuLens saves only the protocol and hostname. It does not save full page URLs, search queries, video titles or viewing history.</p>
+<p>When you compare the original and enhanced video, VomuLens temporarily stores the tab ID, the corresponding website and the slider position. It clears this data when you reload the page, navigate to another page, close the tab, turn off enhancement or end your browser session.</p>
     </section>
 <section><h2>Permissions</h2>
-      <p>When you first turn on VomuLens, Chrome asks for permission to read and change data on all HTTP and HTTPS sites. This lets VomuLens find videos and display enhanced frames even in players embedded from other sites.</p>
-<p>VomuLens does not look for videos while switched off. If you decline the request, enhancement stays off.</p>
+      <p>When you first turn on enhancement, your browser asks for permission to read and change data on all HTTP and HTTPS websites. VomuLens needs this permission to find and process videos, including those in players embedded from other websites.</p>
+<p>You only need to grant permission once. You choose which websites to enable VomuLens on. On other websites, VomuLens does not look for players or process video.</p>
+<p>If you decline the request, enhancement stays off.</p>
     </section>
 <section><h2>Your choices</h2>
-      <p>Turning off VomuLens stops video processing and automatic video detection. To revoke access, select “Turn off and revoke access” in VomuLens settings or use Chrome’s extension settings. Uninstalling VomuLens removes its settings and permissions.</p>
+      <p>You can turn off enhancement for a website at any time. VomuLens removes the website from your saved list and stops processing video in all open tabs for that website.</p>
+<p>To revoke access completely, select “Turn off and revoke access” in VomuLens settings or use your browser’s extension settings. This clears the list of saved websites and stops video processing on all websites.</p>
+<p>Uninstalling VomuLens removes its settings and permissions.</p>
     </section>
 <section><h2>Other sites</h2>
       <p>VomuLens has no analytics or ads. It opens external sites only when you ask it to. The video site and Chrome may process data independently of VomuLens.</p>
